@@ -38,3 +38,8 @@ In this paper, _Enterococcus faecium_ was studied. It is a gram-negative bacteri
 | Additional analysis     | NAN                     | NAN             | NAN          | 14th may   |
 
 
+
+## Project management
+Below is the structure of the repositories data management.
+
+![Mind Maps](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/c5ff367f-1e78-49fa-80c8-8dbab9204ee7)
