@@ -31,10 +31,10 @@ In this paper, _Enterococcus faecium_ was studied. It is a gram-negative bacteri
 | Assembly evaluation     | Quast, <br>BCF          | 15-90 mins      | TXT, HTML    | 11th april |
 | Synteny comparison      | Blast                   | 1-2 hours       | XML, HTML    | 20th april |
 | Annotation              | Prokka                  | 5 mins          | GFF3, TXT    | 20th april |
-| RNAseq alignment        | BWA                     | NAN             | SAM          | 20th april |
-| Assembly polishing      | Pilon                   | 5 hours         |              | 10th may   |
+| RNAseq alignment        | BWA                     | 2 hours         | SAM          | 20th april |
+| Assembly polishing      | Pilon                   | 5 hours         | FASTA        | 10th may   |
 | Differential expression | HTseq, <br>DEseq2       | 8 hours         | CSV, Excel   | 10th may   |
-| Visualization           | gff                     | 2 hours         |              | 10th may   |
-| Additional analysis     | NAN                     | NAN             |              | 14th may   |
+| Visualization           | IGV                     | 2 hours         | GFF          | 10th may   |
+| Additional analysis     | NAN                     | NAN             | NAN          | 14th may   |
 
 
