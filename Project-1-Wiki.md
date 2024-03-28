@@ -19,3 +19,22 @@ In this paper, _Enterococcus faecium_ was studied. It is a gram-negative bacteri
 #### Additional analysis
 
 1. **Plasmid Identification:** After assembly, the plasmids will be identified using tools that specialize in recognizing plasmids some example of tools are MOB-suite, PlasmidFinder, or PlasFlow.
+
+
+
+## timeline
+
+| Analysis                | Tool(s)                 | Processing time | Output Files | Due date   |
+| :---------------------- | ----------------------- | --------------- | ------------ | ---------- |
+| Pre-processing          | FastQC, <br>Trimmomatic | 10-50 mins      | FASTQ        | 11th april |
+| De-Novo Assembly        | Flye, Spades            | 2 hours         | FASTA        | 11th april |
+| Assembly evaluation     | Quast, <br>BCF          | 15-90 mins      | TXT, HTML    | 11th april |
+| Synteny comparison      | Blast                   | 1-2 hours       | XML, HTML    | 20th april |
+| Annotation              | Prokka                  | 5 mins          | GFF3, TXT    | 20th april |
+| RNAseq alignment        | BWA                     | NAN             | SAM          | 20th april |
+| Assembly polishing      | Pilon                   | 5 hours         |              | 10th may   |
+| Differential expression | HTseq, <br>DEseq2       | 8 hours         | CSV, Excel   | 10th may   |
+| Visualization           | gff                     | 2 hours         |              | 10th may   |
+| Additional analysis     | NAN                     | NAN             |              | 14th may   |
+
+
