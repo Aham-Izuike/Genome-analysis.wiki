@@ -84,11 +84,49 @@ The Pacbio reads were assembled in using the following slurm .sh [file](https://
 `flye --pacbio-raw /crex/proj/uppmax2024-2-7/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m13102* --out-dir /home/izuike/output/flye_files/out_pacbio --genome-size 3m --threads 2`
 
 **Arguments**<br>
---pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.<br>  
---genome-size 3m: indicates the size of the genome. (In hindsight should probably have been set to 2m considering the FastQC results).<br> 
+--pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.<br>
+--genome-size 3m: indicates the size of the genome which is set to 3 million. (In hindsight should probably have been set to 2 million considering the FastQC results).<br>
+--threads 2: Indicates that 2 threads should be used.<br>
 
+**Pacbio evaluation (Quast)**<br>
+[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_flye_Assembly.sh):<br>
+`quast.py -o /home/izuike/output/flye_files/pacbio_eval /home/izuike/output/flye_files/out_pacbio/assembly.fasta`
+
+Results:
+| Metric                           | Value    |
+|----------------------------------|----------|
+| # contigs                        | 12       |
+| # contigs (>= 0 bp)              | 12       |
+| # contigs (>= 1000 bp)           | 12       |
+| # contigs (>= 5000 bp)           | 10       |
+| # contigs (>= 10000 bp)          | 10       |
+| # contigs (>= 25000 bp)          | 7        |
+| # contigs (>= 50000 bp)          | 4        |
+| Largest contig                   | 1,414,511|
+| Total length                     | 3,192,055|
+| Total length (>= 0 bp)           | 3,192,055|
+| Total length (>= 1000 bp)        | 3,192,055|
+| Total length (>= 5000 bp)        | 3,185,653|
+| Total length (>= 10000 bp)       | 3,185,653|
+| Total length (>= 25000 bp)       | 3,141,733|
+| Total length (>= 50000 bp)       | 3,043,836|
+| N50                              | 1,362,695|
+| N75                              | 1,362,695|
+| L50                              | 2        |
+| L75                              | 2        |
+| GC (%)                           | 37.71    |
+
+[HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/4_flye_assembly_evaluation/report.html)
+[TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/4_flye_assembly_evaluation/report.txt)
 
 ### Illumina and Nanopore reads (SPades):
+As a secondary analysis SPades was used to assemble the Illumina and Nanopore reads.
+[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh)
+`quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
+
+**Illumina and Nanopore evaluation (Quast)**<br>
+[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh):<br>
+`quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
 
 
 
