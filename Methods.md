@@ -1,34 +1,18 @@
-### Workflow
-
-### Overview of the workflow:
-
-### Overview of the workflow:
-
-1. **Genome Assembly**
-   1.1. Reads Quality Check (FastQC)
-   1.2. Reads preprocessing: trimming (Trimmomatic)
-   1.3. Reads Quality Check after trimming (FastQC)
-   1.4. PacBio and Nanopore Genome assembly (Spades)
-   1.5. Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
-   1.6. Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
-
-
+### Workflow:
 
 1. Genome Assembly 
-  1.1. Reads Quality Check (FastQC)
-  1.2. Reads preprocessing: trimming (Trimmomatic)
-  1.3. Reads Quality Check after trimming (FastQC)
-  1.4. PacBio Genome assembly (Canu)
-  1.5. Illumina and Nanopore Genome assembly (Spades)
-  1.6. Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
-     1.6.1. Map Illumina reads to Canu assembly(BWA)
-     1.6.2. Convert bwa output from bam to sam (Samtools) 
-     1.6.3. Combine the assembly by Canu and Spades (Pilon)
-  1.7. Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
+  1. Reads Quality Check (FastQC)
+  2. Reads preprocessing: trimming (Trimmomatic)
+  3. PacBio Genome assembly (Flye)
+  4. Illumina and Nanopore Genome assembly (Spades)
+  5. Assessing the quality of the Flye and SPades assemblies (MUMmerplot, Quast)
+  6. Correct Flye assembly with Illumina short reads (BWA, Samtools, Pilon)
+     - Align Illumina reads to Flye assembly(BWA)
+     - Convert bwa output from SAM to BAM then sort and index the file (Samtools) 
+     - Polish the Flye assembly with the indexed BAM files (Pilon)
 
 2. Genome annotation 
-  2.1. Structural annotation (Prokka)
-  2.2. Functional annotation (Prokka)
+  1. Functional annotation (Prokka)
 
 3. Comparative genomics
   3.1. Synteny comparison with a closely related genome, visualization (Blast, ACT)
