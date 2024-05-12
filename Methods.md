@@ -71,10 +71,10 @@ E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/izuike/output/misc/E745-1.L500_S
 /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_unpaired.fq.gz TRAILING:28 MINLEN:75`
 
 **Arguments**
-TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28.__
+TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28.<br>
 MINLEN:75: Drops the read if it is below a length of 75.<br>
--threads 2: Indicates that 2 threads should be used. 
-PE: indicates that paired-end reads are being used as opposed to single-end (SE).  
+-threads 2: Indicates that 2 threads should be used. <br>
+PE: indicates that paired-end reads are being used as opposed to single-end (SE).<br>
 
 ## Assembly and Evaluation
 
@@ -84,8 +84,8 @@ The Pacbio reads were assembled in using the following slurm .sh [file](https://
 `flye --pacbio-raw /crex/proj/uppmax2024-2-7/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m13102* --out-dir /home/izuike/output/flye_files/out_pacbio --genome-size 3m --threads 2`
 
 **Arguments**
---pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.  
---genome-size 3m: indicates the size of the genome. (In hindsight should probably have been set to 2m considering the FastQC results). 
+--pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.<br>  
+--genome-size 3m: indicates the size of the genome. (In hindsight should probably have been set to 2m considering the FastQC results).<br> 
 
 
 ### Illumina and Nanopore reads (SPades):
