@@ -25,7 +25,7 @@
 ## Quality control procedure and outputs:
 
 To perform quality checks on the raw reads from High-throughput sequencing.
-[Code](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/FastQC_PreDeNovoAssembly_29thMarch.sh) can be found here.
+Full slurm codes can be found [here](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/FastQC_PreDeNovoAssembly_29thMarch.sh).
 
 `fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
 fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz`
@@ -43,5 +43,16 @@ fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/
 | Sequence length                    | 90                                     |
 | %GC                                | 37                                     |
 
+## Per base sequence quality
+![Per base quality 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/3c432ce2-2272-42d3-9522-186b96869448)
+
+![Per base quality 2](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/93aa34ac-6612-4a58-9ef1-3258610e09e7)
+
+## Per sequence quality scores
+![Per sequnce quality 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/fbf902d3-0094-45f8-8639-530e5e412213)
+
+## Per sequence GC c
+![Per sequence Gc content 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/56226466-e62e-4faf-be03-eb1b2fddb6b2)
+ontent
 
     
