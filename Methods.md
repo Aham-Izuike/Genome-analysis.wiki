@@ -12,10 +12,9 @@
    4. Illumina and Nanopore Genome assembly (Spades)
    5. Assessing the quality of the Flye and SPades assemblies (MUMmerplot, Quast)
    6. Correct Flye assembly with Illumina short reads (BWA, Samtools, Pilon)
-
-     - Align Illumina reads to Flye assembly(BWA)
-     - Convert bwa output from SAM to BAM then sort and index the file (Samtools) 
-     - Polish the Flye assembly with the indexed BAM files (Pilon)
+      - Align Illumina reads to Flye assembly(BWA)
+      - Convert bwa output from SAM to BAM then sort and index the file (Samtools) 
+      - Polish the Flye assembly with the indexed BAM files (Pilon)
 
 2. Genome annotation 
      - Functional annotation (Prokka)
