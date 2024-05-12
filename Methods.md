@@ -5,13 +5,14 @@
    2. Reads preprocessing: trimming (Trimmomatic)
    3. Reads Quality Check after trimming (FastQC)
 
-1. Genome Assembly 
+1. **Genome Assembly** 
   1. Reads Quality Check (FastQC)
   2. Reads preprocessing: trimming (Trimmomatic)
   3. PacBio Genome assembly (Flye)
   4. Illumina and Nanopore Genome assembly (Spades)
   5. Assessing the quality of the Flye and SPades assemblies (MUMmerplot, Quast)
   6. Correct Flye assembly with Illumina short reads (BWA, Samtools, Pilon)
+
      - Align Illumina reads to Flye assembly(BWA)
      - Convert bwa output from SAM to BAM then sort and index the file (Samtools) 
      - Polish the Flye assembly with the indexed BAM files (Pilon)
