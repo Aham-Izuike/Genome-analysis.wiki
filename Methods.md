@@ -83,7 +83,7 @@ The Pacbio reads were assembled in using the following slurm .sh [file](https://
 
 `flye --pacbio-raw /crex/proj/uppmax2024-2-7/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m13102* --out-dir /home/izuike/output/flye_files/out_pacbio --genome-size 3m --threads 2`
 
-**Arguments**
+**Arguments**<br>
 --pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.<br>  
 --genome-size 3m: indicates the size of the genome. (In hindsight should probably have been set to 2m considering the FastQC results).<br> 
 
