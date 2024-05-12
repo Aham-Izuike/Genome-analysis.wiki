@@ -71,8 +71,8 @@ E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/izuike/output/misc/E745-1.L500_S
 /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_unpaired.fq.gz TRAILING:28 MINLEN:75`
 
 **Arguments**
-TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28. 
-MINLEN:75: Drops the read if it is below a length of 75. 
+TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28.__
+MINLEN:75: Drops the read if it is below a length of 75.<br>
 -threads 2: Indicates that 2 threads should be used. 
 PE: indicates that paired-end reads are being used as opposed to single-end (SE).  
 
