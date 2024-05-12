@@ -30,6 +30,7 @@ Full slurm codes can be found [here](https://github.com/Aham-Izuike/Genome-analy
 `fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
 fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz`
 
+Among the output files is an HTML file that shows the basic statistics among others such as sequence quality, GC content and quality scores.
 
 ## Basic Statistics
 
@@ -57,6 +58,39 @@ According to the United States government, Department of Justice "Primers with a
 
 ## Per sequence GC content
 ![Per sequence Gc content 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/56226466-e62e-4faf-be03-eb1b2fddb6b2)
+
+
+## Trimming of reads
+
+Despite having good quality reads, Trimmomatic was run to ensure adaptors were removed and to improve the overall quality of the reads.
+Codes for the slurm .sh file may be found [here](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Trimmomatic_29thMarch.sh) and below are the commands.
+
+`java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz \
+E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_paired.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_unpaired.fq.gz \
+/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_paired.fq.gz \
+/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_unpaired.fq.gz TRAILING:28 MINLEN:75`
+
+**Arguments**
+TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28
+MINLEN:75: Drops the read if it is below a length of 75
+-threads 2: Indicates that 2 threads should be used
+PE: indicates that paired-end reads are being used as opposed to single-end (SE).
+
+## Assembly and Evaluation
+
+### Pacbio reads (Flye):
+The Pacbio reads were assembled in using the following slurm .sh [file](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/flye_assembly_1stApril.sh)
+
+`flye --pacbio-raw /crex/proj/uppmax2024-2-7/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m13102* --out-dir /home/izuike/output/flye_files/out_pacbio --genome-size 3m --threads 2`
+
+**Arguments**
+--pacbio-raw: Indicates that the assembler is being fed raw Pacbio reads.
+--genome-size 3m: indicates the size of the genome. (In hindsight should probably have been set to 2m considering the FastQC results)
+
+
+### Illumina and Nanopore reads (SPades):
+
+
 
 
 
