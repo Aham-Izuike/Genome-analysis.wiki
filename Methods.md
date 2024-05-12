@@ -1,10 +1,5 @@
 ### Workflow:
 
-1. **Genome Assembly**
-   1. Reads Quality Check (FastQC)
-   2. Reads preprocessing: trimming (Trimmomatic)
-   3. Reads Quality Check after trimming (FastQC)
-
 1. **Genome Assembly** 
    1. Reads Quality Check (FastQC)
    2. Reads preprocessing: trimming (Trimmomatic)
@@ -16,16 +11,16 @@
       - Convert bwa output from SAM to BAM then sort and index the file (Samtools) 
       - Polish the Flye assembly with the indexed BAM files (Pilon)
 
-2. Genome annotation 
-     - Functional annotation (Prokka)
+2. **Genome Annotation** 
+   1. Functional annotation (Prokka)
 
-3. Comparative genomics
-  3.1. Synteny comparison with a closely related genome, visualization (Blast, ACT)
+3. **Comparative Genomics**
+   1. Synteny comparison with a closely related genome, visualization (Blast, ACT)
 
-4. Expression analysis
-  4.1. Map RNA-Seq reads to the assembled genome (BWA)
-  4.2. Count RNA reads (HTseq)
-  4.3. Differential expression analysis (DESeq2)
+4. **Differential Expression Analysis**
+   1. Mapping the RNA-Seq reads to the polished Flye assembly (BWA)
+   2. Counting the RNA reads (HTseq)
+   3. Differential expression analysis (DESeq2, R)
 
 
 1. **Pre-processing**: The raw reads from PacBio, Illumina, and nanopore will be put through the process of cleaning and trimming. FastQCT will be used in this step to attain quality metrics of the raw reads while Trimmomatic will be used for removal of low-quality reads, trimming, and removal of adaptors. (this step will be done for posterity's sake as the reads are already clean)
