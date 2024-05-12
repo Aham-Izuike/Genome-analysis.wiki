@@ -1,4 +1,4 @@
-### Workflow:
+# Workflow:
 
 1. **Genome Assembly** 
    1. Reads Quality Check (FastQC)
