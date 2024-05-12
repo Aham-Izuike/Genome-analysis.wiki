@@ -1,28 +1,28 @@
 ### Workflow
 
 1. Genome Assembly 
- - 1.1 Reads Quality Check (FastQC)
-  1.2 Reads preprocessing: trimming (Trimmomatic)
-  1.3 Reads Quality Check after trimming (FastQC)
-  1.4 PacBio Genome assembly (Canu)
-  1.5 Illumina and Nanopore Genome assembly (Spades)
-  1.6 Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
-     1.6.1 Map Illumina reads to Canu assembly(BWA)
-     1.6.2 Convert bwa output from bam to sam (Samtools) 
-     1.6.3 Combine the assembly by Canu and Spades (Pilon)
-  1.7 Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
+  1.1. Reads Quality Check (FastQC)
+  1.2. Reads preprocessing: trimming (Trimmomatic)
+  1.3. Reads Quality Check after trimming (FastQC)
+  1.4. PacBio Genome assembly (Canu)
+  1.5. Illumina and Nanopore Genome assembly (Spades)
+  1.6. Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
+     1.6.1. Map Illumina reads to Canu assembly(BWA)
+     1.6.2. Convert bwa output from bam to sam (Samtools) 
+     1.6.3. Combine the assembly by Canu and Spades (Pilon)
+  1.7. Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
 
-2 Genome annotation 
-  2.1 Structural annotation (Prokka)
-  2.2 Functional annotation (Prokka)
+2. Genome annotation 
+  2.1. Structural annotation (Prokka)
+  2.2. Functional annotation (Prokka)
 
-3 Comparative genomics
-  3.1 Synteny comparison with a closely related genome, visualization (Blast, ACT)
+3. Comparative genomics
+  3.1. Synteny comparison with a closely related genome, visualization (Blast, ACT)
 
-4 Expression analysis
-  4.1 Map RNA-Seq reads to the assembled genome (BWA)
-  4.2 Count RNA reads (HTseq)
-  4.3 Differential expression analysis (DESeq2)
+4. Expression analysis
+  4.1. Map RNA-Seq reads to the assembled genome (BWA)
+  4.2. Count RNA reads (HTseq)
+  4.3. Differential expression analysis (DESeq2)
 
 
 1. **Pre-processing**: The raw reads from PacBio, Illumina, and nanopore will be put through the process of cleaning and trimming. FastQCT will be used in this step to attain quality metrics of the raw reads while Trimmomatic will be used for removal of low-quality reads, trimming, and removal of adaptors. (this step will be done for posterity's sake as the reads are already clean)
