@@ -43,6 +43,10 @@ fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/
 | Sequence length                    | 90                                     |
 | %GC                                | 37                                     |
 
+The Basic statistics suggest that there are no poor sequences flagged and that the GC content is 37% which is a fairly good percentage.
+According to the United States government, Department of Justice "Primers with a 40-60% GC content ensure stable binding of primer/template."
+
+
 ## Per base sequence quality
 ![Per base quality 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/3c432ce2-2272-42d3-9522-186b96869448)
 
@@ -51,8 +55,10 @@ fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/
 ## Per sequence quality scores
 ![Per sequnce quality 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/fbf902d3-0094-45f8-8639-530e5e412213)
 
-## Per sequence GC c
+## Per sequence GC content
 ![Per sequence Gc content 1](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/56226466-e62e-4faf-be03-eb1b2fddb6b2)
-ontent
+
+
+
 
     
