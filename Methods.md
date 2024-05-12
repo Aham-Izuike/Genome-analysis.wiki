@@ -12,7 +12,7 @@
      - Polish the Flye assembly with the indexed BAM files (Pilon)
 
 2. Genome annotation 
-  1. Functional annotation (Prokka)
+     - Functional annotation (Prokka)
 
 3. Comparative genomics
   3.1. Synteny comparison with a closely related genome, visualization (Blast, ACT)
