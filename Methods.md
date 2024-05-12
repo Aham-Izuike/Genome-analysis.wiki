@@ -2,15 +2,15 @@
 
 ### Overview of the workflow:
 
+### Overview of the workflow:
+
 1. **Genome Assembly**
-   1. Reads Quality Check (FastQC)
-   2. Reads preprocessing: trimming (Trimmomatic)
-   3. Reads Quality Check after trimming (FastQC)
-   4. PacBio and Nanopore Genome assembly (Spades)
-   5. Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
-   6. Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
-
-
+   1.1. Reads Quality Check (FastQC)
+   1.2. Reads preprocessing: trimming (Trimmomatic)
+   1.3. Reads Quality Check after trimming (FastQC)
+   1.4. PacBio and Nanopore Genome assembly (Spades)
+   1.5. Correct Canu assembly with Illumina short reads (BWA, Samtools, Pilon)
+   1.6. Assessing the quality of the assemblies by Canu, Spades and Pilon respectively (MUMmerplot, Quast)
 
 
 
