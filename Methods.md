@@ -1,7 +1,7 @@
 ### Workflow
 
 1. Genome Assembly 
-- 1.1 Reads Quality Check (FastQC)
+ - 1.1 Reads Quality Check (FastQC)
   1.2 Reads preprocessing: trimming (Trimmomatic)
   1.3 Reads Quality Check after trimming (FastQC)
   1.4 PacBio Genome assembly (Canu)
