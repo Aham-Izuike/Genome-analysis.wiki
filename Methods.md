@@ -1,5 +1,10 @@
 ### Workflow:
 
+1. **Genome Assembly**
+   1. Reads Quality Check (FastQC)
+   2. Reads preprocessing: trimming (Trimmomatic)
+   3. Reads Quality Check after trimming (FastQC)
+
 1. Genome Assembly 
   1. Reads Quality Check (FastQC)
   2. Reads preprocessing: trimming (Trimmomatic)
