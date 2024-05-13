@@ -302,4 +302,13 @@ In order to understand the difference in expression between the samples in the s
 ## Read counting and differential expression analysis
 
 ### Read counting (HTseq):
-[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/htseq.sh)
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/htseq.sh): <br>
+`htseq-count -f bam -r pos -s no -i ID -t CDS /home/izuike/output/bwa_RNA/serum_RNA/*.bam /home/izuike/output/prokka_files/genome_annotation_nosequence.gff  > /home/izuike/project_1/Genome-analysis/analysis/featurecounts.txt`
+
+| Category                  | Serum 1  | Serum  2 | Serum 3  | Sample 4 | Sample 5 | Sample 6 |
+|---------------------------|----------|----------|----------|----------|----------|----------|
+| **__no_feature**          | 4114518  | 4394112  | 4435983  | 851457   | 822012   | 773019   |
+| **__ambiguous**           | 575000   | 690218   | 614583   | 1049081  | 1150513  | 984720   |
+| **__too_low_aQual**       | 214304   | 254494   | 238409   | 147184   | 138503   | 129502   |
+| **__not_aligned**         | 129876   | 128365   | 138245   | 128270   | 121151   | 110335   |
+| **__alignment_not_unique**| 0        | 0        | 0        | 0        | 0        | 0        |
