@@ -93,7 +93,7 @@ The Pacbio reads were assembled in using the following slurm .sh [file](https://
 `quast.py -o /home/izuike/output/flye_files/pacbio_eval /home/izuike/output/flye_files/out_pacbio/assembly.fasta`
 
 Results:
-| Metric                           | Value    |
+| Statistics without reference     | Assembly |
 |----------------------------------|----------|
 | # contigs                        | 12       |
 | # contigs (>= 0 bp)              | 12       |
@@ -120,17 +120,42 @@ Results:
 [TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/4_flye_assembly_evaluation/report.txt)
 
 ### Illumina and Nanopore reads (SPades):
-As a secondary analysis SPades was used to assemble the Illumina and Nanopore reads.
-[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh)
+As a secondary analysis SPades was used to assemble the Illumina and Nanopore reads.<br>
+[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh) <br>
 `quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
 
 **Illumina and Nanopore evaluation (Quast)**<br>
 [Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh):<br>
 `quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
 
+[HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.html)
+[TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.txt)
 
-
-
+Result:
+| Statistics without reference  | Assembly |
+|-------------------------------|----------|
+| # contigs                     | 19       |
+| # contigs (>= 0 bp)           | 69       |
+| # contigs (>= 1000 bp)        | 18       |
+| # contigs (>= 5000 bp)        | 16       |
+| # contigs (>= 10000 bp)       | 14       |
+| # contigs (>= 25000 bp)       | 13       |
+| # contigs (>= 50000 bp)       | 10       |
+| Largest contig                | 711,421  |
+| Total length                  | 3,111,645|
+| Total length (>= 0 bp)        | 3,120,697|
+| Total length (>= 1000 bp)     | 3,111,126|
+| Total length (>= 5000 bp)     | 3,104,566|
+| Total length (>= 10000 bp)    | 3,089,939|
+| Total length (>= 25000 bp)    | 3,077,556|
+| Total length (>= 50000 bp)    | 2,985,873|
+| N50                           | 485,854  |
+| N75                           | 204,006  |
+| L50                           | 3        |
+| L75                           | 6        |
+| GC (%)                        | 37.65    |
+| # N's                         | 861      |
+| # N's per 100 kbp             | 27.67    |
 
 
     
