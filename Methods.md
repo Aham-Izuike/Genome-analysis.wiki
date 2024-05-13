@@ -131,6 +131,26 @@ As a secondary analysis SPades was used to assemble the Illumina and Nanopore re
 [HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.html)
 [TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.txt)
 
+## Further improvement of the Assembly
+
+Considering that both assemblies were pretty decent but that the Flye assembly overall had slightly better results in the quast analysis, further processes were carried out using the Flye assembly.<br>
+
+### Correction of Pacbio reads using Illumina reads
+
+`if [ ! -d "$OUTPUT_DIR_TMP" ]; then
+  mkdir -p "$OUTPUT_DIR_TMP"
+  echo "Created directory: $OUTPUT_DIR_TMP"
+else
+  echo "Directory already exists: $OUTPUT_DIR_TMP"
+fi
+
+bwa index "$flye_assembly" 
+bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam"
+samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam"
+samtools index "${OUTPUT_DIR}/sorted_pacbio.bam"
+
+rm "${OUTPUT_DIR_TMP}/*.sam"`
+
 Result:
 | Statistics without reference  | Assembly |
 |-------------------------------|----------|
@@ -158,4 +178,15 @@ Result:
 | # N's per 100 kbp             | 27.67    |
 
 
-    
+# Synteny comparison and further evaluation
+
+## Synteny:
+In order to find related species, a BLASTN homology search was done to assess synteny with a similar genome. The most appropriate match, Enterococcus faecalis, was chosen because of its sequence identity and significant e-value. The NCBI link can be found [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000391485.2/). 
+
+The comparison was valuable since the strain in question was identified in a study as being connected to similar hospital-acquired diseases as E. faecium. This further supported the selection of that strain. After that, a synteny comparison was performed by using BLASTN to align the E. faecalis reference genome with the E. faecium genome that was assembled using Flye. ACT was used to assess synteny in this alignment, the E. faecium.gff annotation, and the E. faecalis Genbank file. 
+
+Numerous syntenic blocks, some of which were precisely aligned and others of which were inverted, were found during synteny analysis between the two genomes, indicating their close genetic link. Even though these blocks are connected, their low length can indicate that the Flye assembly has flaws. 
+
+
+## MUMmerplot evaluation of the Flye Assembly:
+
