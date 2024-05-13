@@ -131,25 +131,6 @@ As a secondary analysis SPades was used to assemble the Illumina and Nanopore re
 [HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.html)
 [TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.txt)
 
-## Further improvement of the Assembly
-
-Considering that both assemblies were pretty decent but that the Flye assembly overall had slightly better results in the quast analysis, further processes were carried out using the Flye assembly.<br>
-
-### Correction of Pacbio reads using Illumina reads
-
-`if [ ! -d "$OUTPUT_DIR_TMP" ]; then
-  mkdir -p "$OUTPUT_DIR_TMP"
-  echo "Created directory: $OUTPUT_DIR_TMP"
-else
-  echo "Directory already exists: $OUTPUT_DIR_TMP"
-fi
-
-bwa index "$flye_assembly" 
-bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam"
-samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam"
-samtools index "${OUTPUT_DIR}/sorted_pacbio.bam"
-
-rm "${OUTPUT_DIR_TMP}/*.sam"`
 
 Result:
 | Statistics without reference  | Assembly |
@@ -177,6 +158,39 @@ Result:
 | # N's                         | 861      |
 | # N's per 100 kbp             | 27.67    |
 
+## Further improvement of the Assembly
+
+Considering that both assemblies were pretty decent but that the Flye assembly overall had slightly better results in the quast analysis, further processes were carried out using the Flye assembly.<br>
+
+### Correction of Pacbio reads using Illumina reads
+
+`if [ ! -d "$OUTPUT_DIR_TMP" ]; then
+  mkdir -p "$OUTPUT_DIR_TMP"
+  echo "Created directory: $OUTPUT_DIR_TMP"
+else
+  echo "Directory already exists: $OUTPUT_DIR_TMP"
+fi
+
+bwa index "$flye_assembly" <br>
+bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam" <br>
+samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
+samtools index "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
+
+rm "${OUTPUT_DIR_TMP}/*.sam"`
+
+The code takes the following steps:
+1. Indexes the Flye assembly using bwa (Burrow Wheeler aligner)
+2. Aligns the assembly to the Illumina reads and provides an output in a .sam file
+3. Uses samtools to sort and convert the .sam file to .bam file and finally index the .bam file
+4. Remove the .sam file which is no longer of use and occupies a lot of space.
+
+### Flye assembly polishing using Illumina reads (Pilon):
+`java -jar $PILON_HOME/pilon.jar --genome /home/izuike/output/flye_files/out_pacbio/assembly.fasta \ <br>  
+--frags /home/izuike/output/flye_files/read_alignment/sorted_pacbio.bam \ <br> 
+--outdir /home/izuike/output/flye_files/pilon/pilon_combined_genome.fasta`
+
+--genome: Indicate the location of the genome assembly that is to be polished
+--frags: This point to the aligned reads in .bam format
 
 # Synteny comparison and further evaluation
 
