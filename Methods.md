@@ -25,12 +25,13 @@
 ## Quality control procedure and outputs:
 
 To perform quality checks on the raw reads from High-throughput sequencing.
-Full slurm codes can be found [here](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/FastQC_PreDeNovoAssembly_29thMarch.sh).
+Full slurm codes can be found in the highlighted "code snippet" tags.<br>
 
-`fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
-fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz`
+[code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/FastQC_PreDeNovoAssembly_29thMarch.sh): <br>
+`fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz <br>
+fastqc -o /home/izuike/project_1/Genome-analysis/analysis/quality_control /home/izuike/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz`<br>
 
-Among the output files is an HTML file that shows the basic statistics among others such as sequence quality, GC content and quality scores.
+Among the output files is an HTML file that shows the basic statistics among others such as sequence quality, GC content and quality scores.<br>
 
 ## Basic Statistics
 
@@ -62,15 +63,14 @@ According to the United States government, Department of Justice "Primers with a
 
 ## Trimming of reads
 
-Despite having good quality reads, Trimmomatic was run to ensure adaptors were removed and to improve the overall quality of the reads.
-Codes for the slurm .sh file may be found [here](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Trimmomatic_29thMarch.sh) and below are the commands.
+Despite having good quality reads, Trimmomatic was run to ensure adaptors were removed and to improve the overall quality of the reads. <br>
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Trimmomatic_29thMarch.sh):<br>
+`java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz \<br>
+E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_paired.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_unpaired.fq.gz \<br>
+/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_paired.fq.gz \<br>
+/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_unpaired.fq.gz TRAILING:28 MINLEN:75`<br>
 
-`java -jar $TRIMMOMATIC_ROOT/trimmomatic.jar PE -threads 2 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz \
-E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_paired.fq.gz /home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_1_clean_unpaired.fq.gz \
-/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_paired.fq.gz \
-/home/izuike/output/misc/E745-1.L500_SZAXPI015146-56_2_clean_unpaired.fq.gz TRAILING:28 MINLEN:75`
-
-**Arguments**
+**Arguments**<br>
 TRAILING:28: Cuts bases off the end of a read, if below a threshold quality of 28.<br>
 MINLEN:75: Drops the read if it is below a length of 75.<br>
 -threads 2: Indicates that 2 threads should be used. <br>
@@ -79,8 +79,7 @@ PE: indicates that paired-end reads are being used as opposed to single-end (SE)
 ## Assembly and Evaluation
 
 ### Pacbio reads (Flye):
-The Pacbio reads were assembled in using the following slurm .sh [file](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/flye_assembly_1stApril.sh)
-
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/flye_assembly_1stApril.sh):
 `flye --pacbio-raw /crex/proj/uppmax2024-2-7/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m13102* --out-dir /home/izuike/output/flye_files/out_pacbio --genome-size 3m --threads 2`
 
 **Arguments**<br>
@@ -89,7 +88,7 @@ The Pacbio reads were assembled in using the following slurm .sh [file](https://
 --threads 2: Indicates that 2 threads should be used.<br>
 
 **Pacbio evaluation (Quast)**<br>
-[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_flye_Assembly.sh):<br>
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_flye_Assembly.sh):<br>
 `quast.py -o /home/izuike/output/flye_files/pacbio_eval /home/izuike/output/flye_files/out_pacbio/assembly.fasta`
 
 Results:
@@ -116,20 +115,18 @@ Results:
 | L75                              | 2        |
 | GC (%)                           | 37.71    |
 
+Below are the output files: <br>
 [HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/4_flye_assembly_evaluation/report.html)
 [TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/4_flye_assembly_evaluation/report.txt)
 
 ### Illumina and Nanopore reads (SPades):
 As a secondary analysis SPades was used to assemble the Illumina and Nanopore reads.<br>
-[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh) <br>
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh): <br>
 `quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
 
 **Illumina and Nanopore evaluation (Quast)**<br>
-[Codes](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh):<br>
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/quast_spades_assembly.sh):<br>
 `quast.py -o /home/izuike/output/spades_files/spades_eval /home/izuike/output/spades_files/scaffolds.fasta`
-
-[HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.html)
-[TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.txt)
 
 
 Result:
@@ -158,33 +155,39 @@ Result:
 | # N's                         | 861      |
 | # N's per 100 kbp             | 27.67    |
 
+Below are the output files: <br>
+[HTML output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.html)
+[TXT output](https://github.com/Aham-Izuike/Genome-analysis/blob/main/analysis/5_spades_assembly_evaluation/report.txt)
+<br>
 ## Further improvement of the Assembly
 
 Considering that both assemblies were pretty decent but that the Flye assembly overall had slightly better results in the quast analysis, further processes were carried out using the Flye assembly.<br>
 
 ### Correction of Pacbio reads using Illumina reads
 
-`if [ ! -d "$OUTPUT_DIR_TMP" ]; then
-  mkdir -p "$OUTPUT_DIR_TMP"
-  echo "Created directory: $OUTPUT_DIR_TMP"
-else
-  echo "Directory already exists: $OUTPUT_DIR_TMP"
-fi
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/bwa_alignment.sh): <br>
+`if [ ! -d "$OUTPUT_DIR_TMP" ]; then<br>
+  mkdir -p "$OUTPUT_DIR_TMP"<br>
+  echo "Created directory: $OUTPUT_DIR_TMP"<br>
+else<br>
+  echo "Directory already exists: $OUTPUT_DIR_TMP"<br>
+fi<br>
 
 bwa index "$flye_assembly" <br>
 bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam" <br>
 samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
 samtools index "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
 
-rm "${OUTPUT_DIR_TMP}/*.sam"`
+rm "${OUTPUT_DIR_TMP}/*.sam"` <br>
 
-The code takes the following steps:
+The code takes the following steps:<br>
 1. Indexes the Flye assembly using bwa (Burrow Wheeler aligner)
 2. Aligns the assembly to the Illumina reads and provides an output in a .sam file
 3. Uses samtools to sort and convert the .sam file to .bam file and finally index the .bam file
 4. Remove the .sam file which is no longer of use and occupies a lot of space.
 
 ### Flye assembly polishing using Illumina reads (Pilon):
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/pilon.sh): <br>
 `java -jar $PILON_HOME/pilon.jar --genome /home/izuike/output/flye_files/out_pacbio/assembly.fasta \ <br>  
 --frags /home/izuike/output/flye_files/read_alignment/sorted_pacbio.bam \ <br> 
 --outdir /home/izuike/output/flye_files/pilon/pilon_combined_genome.fasta`
@@ -192,9 +195,29 @@ The code takes the following steps:
 --genome: Indicate the location of the genome assembly that is to be polished
 --frags: This point to the aligned reads in .bam format
 
-# Synteny comparison and further evaluation
+## Annotation
+Prokka was used to perform the annotation. <br>
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/prokka.sh): <br>
+`prokka \<br>
+--outdir /home/izuike/output/prokka_files --force \<br>
+--prefix genome_annotation_prokka \<br>
+--genus Enterococcus \<br>
+--species faecium \<br>
+--strain E745 \<br>
+--gram pos \<br>
+/home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta`<br>
 
-## Synteny:
+**Arguments**<br>
+
+--outdir: This specifies the output directory.<br>
+--prefix: This specifies the name of the various output files.<br>
+--genus: Specifies the genus of the organism being annotated.<br>
+--species: Specifies the species within the genus.<br>
+--strain This specifies the strain of the species.<br>
+
+## Synteny comparison and further evaluation
+
+### Synteny:
 In order to find related species, a BLASTN homology search was done to assess synteny with a similar genome. The most appropriate match, Enterococcus faecalis, was chosen because of its sequence identity and significant e-value. The NCBI link can be found [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000391485.2/). 
 
 The comparison was valuable since the strain in question was identified in a study as being connected to similar hospital-acquired diseases as E. faecium. This further supported the selection of that strain. After that, a synteny comparison was performed by using BLASTN to align the E. faecalis reference genome with the E. faecium genome that was assembled using Flye. ACT was used to assess synteny in this alignment, the E. faecium.gff annotation, and the E. faecalis Genbank file. 
@@ -203,4 +226,13 @@ Numerous syntenic blocks, some of which were precisely aligned and others of whi
 
 
 ## MUMmerplot evaluation of the Flye Assembly:
+As part of the assembly validation, the polished Flye assembly was 
 
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/mummerplot.sh):<br>
+`nucmer /home/izuike/output/reference_data/sequence.fasta /home/izuike/output/flye_files/out_pacbio/assembly.fasta -p /home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/numcer_output/nucmer_efaecium_output <br>
+
+mummerplot --png --prefix=/home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/mummerplot_flye_output/mummerplot_flye_output /home/izuike/project_1/Genome-analysis/anal
+ysis/mummer_evaluation/numcer_output/nucmer_efaecium_output.delta` <br>
+
+
+![mummerplot_flye_output](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/a6b72290-837e-40c9-9627-a62e20cbde40)
