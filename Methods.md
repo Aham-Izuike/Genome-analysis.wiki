@@ -303,8 +303,19 @@ In order to understand the difference in expression between the samples in the s
 
 ### Read counting (HTseq):
 [Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/htseq.sh): <br>
-`htseq-count -f bam -r pos -s no -i ID -t CDS /home/izuike/output/bwa_RNA/serum_RNA/*.bam /home/izuike/output/prokka_files/genome_annotation_nosequence.gff  > /home/izuike/project_1/Genome-analysis/analysis/featurecounts.txt`
+`htseq-count -f bam -r pos -s no -i ID -t CDS /home/izuike/output/bwa_RNA/serum_RNA/*.bam /home/izuike/output/prokka_files/genome_annotation_nosequence.gff  > /home/izuike/project_1/Genome-analysis/analysis/featurecounts.txt`<br>
 
+**Arguments**<br>
+- -f bam: Indicates that the input files are bam file formats
+- -r pos: This specifies the method in which the files should be aligned, in this case the input should be sorted by the position within the reference.
+- -s no: This indicates that the data is not strand-specific.
+- -i ID: this indicates which feature on the gif file is used as the identifier
+- -t CDS: This specifies that the coding sequences are the targeted feature for counting.
+<br>
+
+
+
+**Results**<br>
 | Category                  | Serum 1  | Serum  2 | Serum 3  | Sample 4 | Sample 5 | Sample 6 |
 |---------------------------|----------|----------|----------|----------|----------|----------|
 | **__no_feature**          | 4114518  | 4394112  | 4435983  | 851457   | 822012   | 773019   |
@@ -312,3 +323,8 @@ In order to understand the difference in expression between the samples in the s
 | **__too_low_aQual**       | 214304   | 254494   | 238409   | 147184   | 138503   | 129502   |
 | **__not_aligned**         | 129876   | 128365   | 138245   | 128270   | 121151   | 110335   |
 | **__alignment_not_unique**| 0        | 0        | 0        | 0        | 0        | 0        |
+
+
+### Differential expression analysis
+Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Expression_analysis.R) The top 10 regulated genes were obtained.
+
