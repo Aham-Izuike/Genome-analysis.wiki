@@ -226,13 +226,75 @@ Numerous syntenic blocks, some of which were precisely aligned and others of whi
 
 
 ## MUMmerplot evaluation of the Flye Assembly:
-As part of the assembly validation, the polished Flye assembly was 
+As part of the assembly validation, the polished Flye assembly was aligned with an already existing complete sequence of the E. facium using MUMmer.
 
 [Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/mummerplot.sh):<br>
-`nucmer /home/izuike/output/reference_data/sequence.fasta /home/izuike/output/flye_files/out_pacbio/assembly.fasta -p /home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/numcer_output/nucmer_efaecium_output <br>
+``nucmer /home/izuike/output/reference_data/sequence.fasta /home/izuike/output/flye_files/out_pacbio/assembly.fasta -p /home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/numcer_output/nucmer_efaecium_output``
 
-mummerplot --png --prefix=/home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/mummerplot_flye_output/mummerplot_flye_output /home/izuike/project_1/Genome-analysis/anal
-ysis/mummer_evaluation/numcer_output/nucmer_efaecium_output.delta` <br>
+``mummerplot --png --prefix=/home/izuike/project_1/Genome-analysis/analysis/mummer_evaluation/mummerplot_flye_output/mummerplot_flye_output /home/izuike/project_1/Genome-analysis/anal``
+``ysis/mummer_evaluation/numcer_output/nucmer_efaecium_output.delta`` <br>
 
+**Arguments:**
+- nucmer: Aligns the sequences with a focus on their similarities.
+- mummerplot: Generates a plot of the alignment.
 
 ![mummerplot_flye_output](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/a6b72290-837e-40c9-9627-a62e20cbde40)
+
+## RNA sequence mapping
+
+In order to understand the difference in expression between the samples in the serum and the controls some additional steps were taken, one of them is the mapping of the RNA-seq reads to the assembly using BWA. The process involves the mapping with BWA, the conversion of the .sam output files to .bam for ease of use, and finally the removal of .sam files to conserve storage.<br>
+
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/bwa_mapping_RNA.sh): <br> 
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797969_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797969_pass_2.fastq.gz > alignment_RNA_seq_paired_69.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/alignment_RNA_seq_paired_69.bam alignment_RNA_seq_paired_69.sam``<br>
+
+``rm alignment_RNA_seq_paired_69.sam``<br>
+
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797970_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797970_pass_2.fastq.gz > alignment_RNA_seq_paired_70.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/alignment_RNA_seq_paired_70.bam alignment_RNA_seq_paired_70.sam``<br>
+
+``rm alignment_RNA_seq_paired_70.sam``<br>
+
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797971_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797971_pass_2.fastq.gz > alignment_RNA_seq_paired_71.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/alignment_RNA_seq_paired_71.bam alignment_RNA_seq_paired_71.sam ``<br>
+
+``rm alignment_RNA_seq_paired_71.sam``<br>
+
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797972_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797972_pass_2.fastq.gz > alignment_RNA_seq_paired_72.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/bh_RNA/alignment_RNA_seq_paired_72.bam alignment_RNA_seq_paired_72.sam``<br>
+
+``rm alignment_RNA_seq_paired_72.sam``<br>
+
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797973_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797973_pass_2.fastq.gz > alignment_RNA_seq_paired_73.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/bh_RNA/alignment_RNA_seq_paired_73.bam alignment_RNA_seq_paired_73.sam``<br>
+
+``rm alignment_RNA_seq_paired_73.sam<br>``<br>
+
+``bwa mem /home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797974_pass_1.fastq.gz \``<br>
+``/home/izuike/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797974_pass_2.fastq.gz > alignment_RNA_seq_paired_74.sam``<br>
+
+
+``samtools view -b -o /home/izuike/output/bwa_RNA/bh_RNA/alignment_RNA_seq_paired_74.bam alignment_RNA_seq_paired_74.sam``<br>
+
+``rm alignment_RNA_seq_paired_74.sam``<br>
