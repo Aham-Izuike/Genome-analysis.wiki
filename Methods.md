@@ -166,19 +166,19 @@ Considering that both assemblies were pretty decent but that the Flye assembly o
 ### Correction of Pacbio reads using Illumina reads
 
 [Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/bwa_alignment.sh): <br>
-`if [ ! -d "$OUTPUT_DIR_TMP" ]; then<br>
-  mkdir -p "$OUTPUT_DIR_TMP"<br>
-  echo "Created directory: $OUTPUT_DIR_TMP"<br>
-else<br>
-  echo "Directory already exists: $OUTPUT_DIR_TMP"<br>
-fi<br>
+`if [ ! -d "$OUTPUT_DIR_TMP" ]; then`<br>
+  `mkdir -p "$OUTPUT_DIR_TMP"`<br>
+  `echo "Created directory: $OUTPUT_DIR_TMP"`<br>
+`else`<br>
+  `echo "Directory already exists: $OUTPUT_DIR_TMP"`<br>
+`fi`<br>
 
-bwa index "$flye_assembly" <br>
-bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam" <br>
-samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
-samtools index "${OUTPUT_DIR}/sorted_pacbio.bam" <br>
+`bwa index "$flye_assembly" `<br>
+`bwa mem "$flye_assembly" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz" "${illumina_reads}/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz" > "${OUTPUT_DIR_TMP}/aligned.sam"`<br>
+`samtools view -b "${OUTPUT_DIR_TMP}/aligned.sam" | samtools sort -o "${OUTPUT_DIR}/sorted_pacbio.bam"`<br>
+`samtools index "${OUTPUT_DIR}/sorted_pacbio.bam"`<br>
 
-rm "${OUTPUT_DIR_TMP}/*.sam"` <br>
+`rm "${OUTPUT_DIR_TMP}/*.sam"`<br>
 
 The code takes the following steps:<br>
 1. Indexes the Flye assembly using bwa (Burrow Wheeler aligner)
@@ -188,9 +188,9 @@ The code takes the following steps:<br>
 
 ### Flye assembly polishing using Illumina reads (Pilon):
 [Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/pilon.sh): <br>
-`java -jar $PILON_HOME/pilon.jar --genome /home/izuike/output/flye_files/out_pacbio/assembly.fasta \ <br>  
---frags /home/izuike/output/flye_files/read_alignment/sorted_pacbio.bam \ <br> 
---outdir /home/izuike/output/flye_files/pilon/pilon_combined_genome.fasta`
+`java -jar $PILON_HOME/pilon.jar --genome /home/izuike/output/flye_files/out_pacbio/assembly.fasta \ `<br>
+`--frags /home/izuike/output/flye_files/read_alignment/sorted_pacbio.bam \ `<br>
+`--outdir /home/izuike/output/flye_files/pilon/pilon_combined_genome.fasta`<br>
 
 --genome: Indicate the location of the genome assembly that is to be polished
 --frags: This point to the aligned reads in .bam format
@@ -198,14 +198,14 @@ The code takes the following steps:<br>
 ## Annotation
 Prokka was used to perform the annotation. <br>
 [Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/prokka.sh): <br>
-`prokka \<br>
---outdir /home/izuike/output/prokka_files --force \<br>
---prefix genome_annotation_prokka \<br>
---genus Enterococcus \<br>
---species faecium \<br>
---strain E745 \<br>
---gram pos \<br>
-/home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta`<br>
+`prokka \`
+`--outdir /home/izuike/output/prokka_files --force \`
+`--prefix genome_annotation_prokka \`
+`--genus Enterococcus \`
+`--species faecium \`
+`--strain E745 \`
+`--gram pos \`
+`/home/izuike/output/flye_files/pilon/pilon_combined_genome/pilon.fasta`
 
 **Arguments**<br>
 
@@ -298,3 +298,8 @@ In order to understand the difference in expression between the samples in the s
 ``samtools view -b -o /home/izuike/output/bwa_RNA/bh_RNA/alignment_RNA_seq_paired_74.bam alignment_RNA_seq_paired_74.sam``<br>
 
 ``rm alignment_RNA_seq_paired_74.sam``<br>
+
+## Read counting and differential expression analysis
+
+### Read counting (HTseq):
+[Code snippet](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/htseq.sh)
