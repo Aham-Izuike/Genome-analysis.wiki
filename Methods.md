@@ -328,8 +328,24 @@ In order to understand the difference in expression between the samples in the s
 ### Differential expression analysis
 Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Expression_analysis.R) The top 10 regulated genes were obtained. <br>
 
+| locus_tag      | gene | product                                                                |
+|----------------|------|------------------------------------------------------------------------|
+| JHOIOOCI_00725 | purS | Phosphoribosylformylglycinamidine synthase subunit PurS                |
+| JHOIOOCI_00726 | purQ | Phosphoribosylformylglycinamidine synthase subunit PurQ                |
+| JHOIOOCI_00724 | purC | Phosphoribosylaminoimidazole-succinocarboxamide synthase               |
+| JHOIOOCI_00727 | purL | Phosphoribosylformylglycinamidine synthase subunit PurL                |
+| JHOIOOCI_00728 | purF | Amidophosphoribosyltransferase                                         |
+| JHOIOOCI_00729 | purM | Phosphoribosylformylglycinamidine cyclo-ligase                         |
+| JHOIOOCI_00731 | purH | Bifunctional purine biosynthesis protein PurH                          |
+| JHOIOOCI_00732 | purD | Phosphoribosylamine--glycine ligase                                    |
+| JHOIOOCI_00730 | purN | Phosphoribosylglycinamide formyltransferase                            |
+| JHOIOOCI_00785 |      | hypothetical protein                                                   
+<br>
 ## MA plot
 ![Maplot](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/c6563017-3d7c-4b2b-ac3f-704790830206)
 
+## Heatmap
+![Heatmap](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/9d6cf1d5-5b31-4a16-a884-ae75de461ffb)
 
+|
 
