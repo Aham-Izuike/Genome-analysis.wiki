@@ -326,5 +326,10 @@ In order to understand the difference in expression between the samples in the s
 
 
 ### Differential expression analysis
-Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Expression_analysis.R) The top 10 regulated genes were obtained.
+Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Genome-analysis/blob/main/code/Expression_analysis.R) The top 10 regulated genes were obtained. <br>
+
+## MA plot
+![Maplot](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/c6563017-3d7c-4b2b-ac3f-704790830206)
+
+
 
