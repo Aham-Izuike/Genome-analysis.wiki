@@ -342,7 +342,9 @@ Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Ge
 | JHOIOOCI_00785 |      | hypothetical protein                                                   
 <br>
 ## MA plot
-![Maplot](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/c6563017-3d7c-4b2b-ac3f-704790830206)
+![Maplot](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/3fbee742-43e4-4eda-a084-9db325cfa60f)
+
+
 
 ## Heatmap
 ![Heatmap](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/9d6cf1d5-5b31-4a16-a884-ae75de461ffb)
