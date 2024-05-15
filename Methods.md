@@ -341,12 +341,13 @@ Using the feature counts and the [codes for R](https://github.com/Aham-Izuike/Ge
 | JHOIOOCI_00730 | purN | Phosphoribosylglycinamide formyltransferase                            |
 | JHOIOOCI_00785 |      | hypothetical protein                                                   
 <br>
-## MA plot
+## MA plot<br>
+
 ![Maplot](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/3fbee742-43e4-4eda-a084-9db325cfa60f)
 
 
 
-## Heatmap
+## Heatmap<br>
 ![Heatmap](https://github.com/Aham-Izuike/Genome-analysis/assets/165133759/9d6cf1d5-5b31-4a16-a884-ae75de461ffb)
 
 |
